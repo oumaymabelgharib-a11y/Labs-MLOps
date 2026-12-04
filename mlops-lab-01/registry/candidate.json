@@ -1,0 +1,45 @@
+{
+  "run_id": "09b56b21c1994ecf8ca11d68df506355",
+  "version": "v2",
+  "trained_at_utc": "2026-12-04T13:59:39.796533+00:00",
+  "seed": 42,
+  "sklearn_version": "1.9.1",
+  "model_file": "candidate.joblib",
+  "model_sha256": "3d37480048e2e951d6fa2900882527e126bc4ee9a8fdc53e55b81f2db700071c",
+  "data_sha256": "39643e353182e0002bdd72f17b1637badd58fbdead8062a766d1baada2cebe5d",
+  "test_sha256": "06e2707b56e11612d4131c81c96b34b5b63121e75b31bed6cc17a58753d7fc02",
+  "features": [
+    "tenure_months",
+    "num_complaints",
+    "avg_session_minutes",
+    "plan_type",
+    "region"
+  ],
+  "target": "churn",
+  "threshold": 0.31,
+  "threshold_selected_on": "validation",
+  "validation_f1": 0.7215686274509804,
+  "train_stats": {
+    "tenure_months": {
+      "mean": 30.29861111111111,
+      "std": 16.872018197921307,
+      "scale": 16.872018197921307
+    },
+    "num_complaints": {
+      "mean": 1.1388888888888888,
+      "std": 1.120584613736602,
+      "scale": 1.120584613736602
+    },
+    "avg_session_minutes": {
+      "mean": 34.315625,
+      "std": 12.037224989286706,
+      "scale": 12.037224989286706
+    }
+  },
+  "baseline_class": 1,
+  "split_rows": {
+    "train": 720,
+    "validation": 180,
+    "test": 300
+  }
+}
