@@ -42,3 +42,22 @@ La branche mlops-lab-04 suit les mêmes contrôles sur push que develop. Les scr
 
 - [Push develop](https://github.com/oumaymabelgharib-a11y/Labs-MLOps/actions/runs/48876802020) — compilation et validation ML réussies, livraison ignorée.
 - [Push feature](https://github.com/oumaymabelgharib-a11y/Labs-MLOps/actions/runs/48876802139) et [pull request](https://github.com/oumaymabelgharib-a11y/Labs-MLOps/actions/runs/48876805804) — compilation réussie, validation ML et livraison ignorées.
+
+## Livraison du 11 décembre 2026
+
+La [PR nº 1](https://github.com/oumaymabelgharib-a11y/Labs-MLOps/pull/1) a intégré la documentation de feature/ci-experiment dans develop. La branche release/1.3.0 a été créée au commit 3ccb752. La [PR nº 2](https://github.com/oumaymabelgharib-a11y/Labs-MLOps/pull/2) a livré cette version sur main au commit 3bc18ea.
+
+| Exécution GitHub Actions | CI | Validation ML | CD |
+|---|---|---|---|
+| [Après fusion sur develop](https://github.com/oumaymabelgharib-a11y/Labs-MLOps/actions/runs/48878177176) | Réussie | Réussie | Ignoré |
+| [Push release/1.3.0](https://github.com/oumaymabelgharib-a11y/Labs-MLOps/actions/runs/48878189427) | Réussie | Réussie | Ignoré |
+| [PR vers main](https://github.com/oumaymabelgharib-a11y/Labs-MLOps/actions/runs/48878239079) | Réussie | Ignorée | Ignoré |
+| [Push main](https://github.com/oumaymabelgharib-a11y/Labs-MLOps/actions/runs/48878643748) | 41 s, réussie | 39 s, réussie | 5 s, réussi |
+
+### Analyse de main
+
+Du début de la CI à la fin du CD, 89 secondes se sont écoulées, dont 4 secondes entre les jobs. Les installations de dépendances ont pris 34 s en CI et 29 s en validation. Elles représentent 63 s sur 89. Le pipeline DVC a pris 4 s.
+
+Le journal de validation indique **F1 = 0,7081** pour un seuil de **0,7000**. La marge de 0,0081 a permis de publier ml-artifacts (3 306 octets). Le job CD a téléchargé cette archive. Son journal confirme la cible staging, la présence de candidate.joblib et de metrics.json, puis la fin de la simulation. Aucun serveur réel n’a été modifié.
+
+Le [tag annoté v1.3.0](https://github.com/oumaymabelgharib-a11y/Labs-MLOps/releases/tag/v1.3.0) désigne le commit validé de main. Le filtre de push couvre les branches uniquement. La release et develop pointent toutes deux sur 3ccb752. GitHub a confirmé leur identité, donc aucune PR de réintégration supplémentaire n’était nécessaire.
