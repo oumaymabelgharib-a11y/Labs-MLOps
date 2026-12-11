@@ -1,10 +1,10 @@
-﻿# Lab MLOps 01
+# Lab MLOps 04 — GitHub Actions et GitFlow
 
 Projet local de prédiction du churn sur des données synthétiques. Le pipeline entraîne une régression logistique, ajuste son seuil sur la validation et effectue l'évaluation sur un jeu de test distinct.
 
 ## Installer l’environnement
 
-Depuis le dossier `mlops-lab-01`, avec Python 3.14
+Depuis le dossier `mlops-lab-04`, avec Python 3.14
 
 ```powershell
 python -m venv venv_mlops
@@ -56,3 +56,7 @@ $py = '.\venv_mlops\Scripts\python.exe'
 Le retour automatique nécessite une version acceptée antérieure. Pour choisir une version acceptée précise, utilisez `src/rollback.py --target` avec le nom exact du fichier indiqué dans le registre.
 
 Avant le démarrage, vérifiez que le registre contient un modèle accepté. Après le démarrage, vérifiez que /health renvoie un statut ok et le nom du modèle attendu. Si le registre est vide, exécutez le pipeline et contrôlez la décision de register.py.
+
+## CI/CD
+
+Consulter [le compte rendu](LAB4.md) pour les conditions des trois jobs. Le workflow se trouve dans [le dossier Actions](../.github/workflows/mlops-ci-cd.yml). Les branches feature déclenchent la compilation. La livraison sur staging est simulée.
