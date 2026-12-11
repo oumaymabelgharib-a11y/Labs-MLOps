@@ -35,3 +35,10 @@ La directive `needs: ci` impose d’attendre le succès de la CI. Les branches d
 ## Vérifications locales
 
 La compilation de src a réussi et DVC a confirmé que les quatre étapes étaient à jour. Le script de contrôle du workflow a accepté le F1 de 0,7081 au seuil de 0,70 et rejeté la même mesure au seuil temporaire de 0,75. En cas de rejet, la validation échoue avant la publication des artefacts et bloque la livraison.
+
+## Exécutions dans Labs-MLOps
+
+La branche mlops-lab-04 suit les mêmes contrôles sur push que develop. Les scripts et les sorties DVC résident dans mlops-lab-04/ et le workflow est à la racine du dépôt.
+
+- [Push develop](https://github.com/oumaymabelgharib-a11y/Labs-MLOps/actions/runs/48876802020) — compilation et validation ML réussies, livraison ignorée.
+- [Push feature](https://github.com/oumaymabelgharib-a11y/Labs-MLOps/actions/runs/48876802139) et [pull request](https://github.com/oumaymabelgharib-a11y/Labs-MLOps/actions/runs/48876805804) — compilation réussie, validation ML et livraison ignorées.
