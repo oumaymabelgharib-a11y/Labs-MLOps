@@ -19,7 +19,7 @@ spec:
             claimName: churn-storage
       containers:
         - name: api
-          image: churn-api:v6
+          image: churn-api:v6-312
           imagePullPolicy: Never
           ports:
             - containerPort: 8000

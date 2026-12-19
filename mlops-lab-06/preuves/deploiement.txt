@@ -1,0 +1,38 @@
+configmap/churn-config unchanged
+persistentvolumeclaim/churn-storage unchanged
+networkpolicy.networking.k8s.io/allow-internal-services unchanged
+service/churn-api-service unchanged
+job.batch/churn-train-312 created
+job.batch/churn-train-312 condition met
+Python 3.12.16
+[OK] Dataset généré : /app/data/raw.csv (rows=1200, seed=42)
+[INFO] Préparation des données en cours
+[OK] Fichier prétraité généré : /app/data/processed.csv
+[OK] Candidat entraîné : /app/models/candidate.joblib
+[VALIDATION] threshold=0.31, F1=0.7216
+[TEST] F1=0.7081, baseline F1=0.6957
+[OK] Évaluation enregistrée : /app/reports/metrics.json
+[REGISTER] Modèle accepté et activé dans le registre local : churn_model_9163acdf0206410db1d15d3887bfbab2.joblib
+deployment.apps/churn-api configured
+Waiting for deployment "churn-api" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "churn-api" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "churn-api" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "churn-api" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "churn-api" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "churn-api" rollout to finish: 1 old replicas are pending termination...
+deployment "churn-api" successfully rolled out
+NAME                             READY   STATUS        RESTARTS   AGE
+pod/churn-api-66646f6c6c-chqzd   1/1     Terminating   0          10m
+pod/churn-api-d766c7c96-k2dlc    1/1     Running       0          15s
+pod/churn-api-d766c7c96-ptgvl    1/1     Running       0          8s
+pod/churn-train-312-jlnw9        0/1     Completed     0          29s
+pod/churn-train-wpgb7            0/1     Completed     0          11m
+
+NAME                        TYPE       CLUSTER-IP      EXTERNAL-IP   PORT(S)        AGE
+service/churn-api-service   NodePort   10.100.96.156   <none>        80:30081/TCP   14m
+
+NAME                                  STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+persistentvolumeclaim/churn-storage   Bound    pvc-cc06053b-27d2-4a88-99e2-591c652a4c58   5Gi        RWO            standard       <unset>                 14m
+
+NAME                                                      POD-SELECTOR    AGE
+networkpolicy.networking.k8s.io/allow-internal-services   app=churn-api   14m

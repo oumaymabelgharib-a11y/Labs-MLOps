@@ -2,7 +2,7 @@ apiVersion: batch/v1
 kind: Job
 metadata:
   namespace: churn-mlops-lab6
-  name: churn-train
+  name: churn-train-312
 spec:
   backoffLimit: 1
   template:
@@ -14,7 +14,7 @@ spec:
             claimName: churn-storage
       containers:
         - name: train
-          image: churn-api:v6
+          image: churn-api:v6-312
           imagePullPolicy: Never
           command: ["/bin/sh", "-ec"]
           args:

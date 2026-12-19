@@ -1,4 +1,4 @@
-﻿# Lab 6 — API churn sur Kubernetes
+# Lab 6 — API churn sur Kubernetes
 
 Le pipeline du lab 5 tourne dans un Job. Il génère les données, les prépare,
 entraîne un modèle et le compare à la référence. Le registre ne change de modèle
@@ -22,7 +22,7 @@ Dans un deuxième terminal, depuis le même dossier, lancer les contrôles.
 ```powershell
 .\test-lab6.ps1
 kubectl --context minikube -n churn-mlops-lab6 exec deploy/churn-api -- ls /app/models /app/registry /app/logs
-kubectl --context minikube -n churn-mlops-lab6 logs job/churn-train
+kubectl --context minikube -n churn-mlops-lab6 logs job/churn-train-312
 ```
 
 Ouvrir http://127.0.0.1:30081/docs pour tester manuellement. Ctrl+C dans
@@ -30,7 +30,7 @@ le premier terminal arrête la redirection et laisse le déploiement actif.
 
 ## Architecture et vérifications
 
-- Le namespace churn-mlops-lab6, le port 30081 et le tag v6 évitent tout conflit
+- Le namespace churn-mlops-lab6, le port 30081 et le tag v6-312 évitent tout conflit
   avec le déploiement existant sur 30080. Le Service relaie le port 80 vers 8000.
 - Le script charge l’image dans Minikube. Sans la commande minikube, Python
   transfère le flux docker save à containerd dans le conteneur minikube.
@@ -50,5 +50,34 @@ le premier terminal arrête la redirection et laisse le déploiement actif.
 Pour relancer le déploiement avec l’image déjà chargée, utiliser
 `.\deploy-lab6.ps1`. Un Job terminé ne se rejoue pas automatiquement.
 Pour entraîner une nouvelle version, supprimer uniquement le Job terminé avec
-`kubectl --context minikube -n churn-mlops-lab6 delete job churn-train`
+`kubectl --context minikube -n churn-mlops-lab6 delete job churn-train-312`
 puis relancer le script. Le PVC reste en place.
+
+## Vérification avant publication
+
+| Étapes | Contrôle | Résultat |
+|---|---|---|
+| 1 | Minikube, pilote Docker et namespace isolé | Nœud Ready sous Kubernetes 1.37.0. Le cluster existant a été conservé au lieu de recréer un cluster 1.28.3. |
+| 2 | Python et dépendances | Python 3.12.16 dans /opt/venv_mlops pour le Job et les deux pods. scikit-learn 1.7.2, pandas 2.2.3, NumPy 2.1.3 et joblib 1.4.2. |
+| 3 à 5 | [Manifestes](k8s/), [Dockerfile](Dockerfile) et import | Image churn-api:v6-312 chargée par flux docker save vers containerd, sans archive intermédiaire. |
+| 6 et 7 | Déploiement et Service | Deux répliques disponibles. Port 30081 vers 80 puis 8000. |
+| 8 et 9 | Configuration et Secret | MODEL_NAME=churn_model_v1 et LOG_LEVEL=info. Présence du jeton vérifiée dans chaque pod sans afficher sa valeur. |
+| 10 et 11 | Sondes | /startup et /health renvoient ok. /ready renvoie ready avec le modèle actif. |
+| 12 | Volume et entraînement | PVC de 5 Gio lié. F1 de 0,7081 contre 0,6957 pour la référence. Les trois requêtes antérieures au remplacement des pods étaient encore présentes après le déploiement. |
+| 13 | Filtrage réseau | Deux pods temporaires ont tenté de joindre le port 80 du même Service. Connexion réussie depuis churn-mlops-lab6 et délai expiré depuis default après quatre secondes. Les deux pods de test ont été supprimés. |
+| 14 | API et suivi | Trois prédictions par exécution. Le dernier contrôle a porté sur neuf requêtes synthétiques sans alerte. |
+
+Consulter les [sorties du déploiement](preuves/deploiement.txt) et les
+[résultats par réplique](preuves/tests.txt). Le Job historique churn-train reste
+visible. Seul churn-train-312 correspond à la version Python 3.12 du lab.
+
+Le poste Windows ne dispose pas de Python 3.12 natif. Le Dockerfile crée
+l’environnement virtuel dans l’image. Pour reproduire aussi la préparation
+Windows sur un poste équipé de Python 3.12, utiliser les commandes suivantes.
+
+```powershell
+py -3.12 -m venv venv_mlops
+.\venv_mlops\Scripts\python.exe --version
+.\venv_mlops\Scripts\python.exe -m pip install --upgrade pip
+.\venv_mlops\Scripts\python.exe -m pip install -r requirements.txt
+```

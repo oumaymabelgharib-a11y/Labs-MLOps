@@ -1,0 +1,25 @@
+startup ok churn_model_9163acdf0206410db1d15d3887bfbab2.joblib
+health ok churn_model_9163acdf0206410db1d15d3887bfbab2.joblib
+ready ready churn_model_9163acdf0206410db1d15d3887bfbab2.joblib
+req-safe prediction=0 probability=0.158025
+req-1 prediction=0 probability=0.223404
+req-3 prediction=1 probability=0.403279
+=== Drift check sur 9 requêtes récentes ===
+- tenure_months: mean_prod=48.000 | mean_train=30.299 | z=1.049
+- num_complaints: mean_prod=1.333 | mean_train=1.139 | z=0.174
+- avg_session_minutes: mean_prod=60.000 | mean_train=34.316 | z=2.134
+Résultat : aucun drift détecté.
+pod/churn-api-d766c7c96-k2dlc
+3.12.16 /opt/venv_mlops
+sklearn pandas numpy joblib ('1.7.2', '2.2.3', '2.1.3', '1.4.2')
+churn_model_v1
+info
+churn_model_9163acdf0206410db1d15d3887bfbab2.joblib
+9 logs/predictions.log
+pod/churn-api-d766c7c96-ptgvl
+3.12.16 /opt/venv_mlops
+sklearn pandas numpy joblib ('1.7.2', '2.2.3', '2.1.3', '1.4.2')
+churn_model_v1
+info
+churn_model_9163acdf0206410db1d15d3887bfbab2.joblib
+9 logs/predictions.log

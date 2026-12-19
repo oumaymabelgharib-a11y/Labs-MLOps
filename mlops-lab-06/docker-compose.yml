@@ -1,7 +1,7 @@
 services:
   churn-api:
     build: .
-    image: churn-api:v6
+    image: churn-api:v6-312
     container_name: churn-api-compose-lab6
     ports:
       - "127.0.0.1:${CHURN_PORT:-8002}:8000"
