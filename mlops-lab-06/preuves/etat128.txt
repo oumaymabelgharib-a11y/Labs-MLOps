@@ -1,0 +1,40 @@
+NAME       STATUS   ROLES           AGE     VERSION
+lab6-128   Ready    control-plane   8m11s   v1.28.3
+NAME                             READY   STATUS      RESTARTS   AGE
+pod/churn-api-7c6ffd7d55-6l7hg   1/1     Running     0          52s
+pod/churn-api-7c6ffd7d55-slzgp   1/1     Running     0          73s
+pod/churn-train-c8hbf            0/1     Completed   0          100s
+
+NAME                        READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/churn-api   2/2     2            2           73s
+
+NAME                    COMPLETIONS   DURATION   AGE
+job.batch/churn-train   1/1           27s        100s
+
+NAME                        TYPE       CLUSTER-IP       EXTERNAL-IP   PORT(S)        AGE
+service/churn-api-service   NodePort   10.106.126.160   <none>        80:30080/TCP   101s
+
+NAME                                  STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   AGE
+persistentvolumeclaim/churn-storage   Bound    pvc-922ea117-8cb2-49f0-bd0f-d8f6abc0f2d0   5Gi        RWO            standard       103s
+
+NAME                                                      POD-SELECTOR    AGE
+networkpolicy.networking.k8s.io/allow-internal-services   app=churn-api   102s
+/app/logs:
+predictions.log
+
+/app/models:
+candidate.joblib
+churn_model_7a21615a44e44a7db8be2fe25578e7bb.joblib
+model.joblib
+
+/app/registry:
+active_stats.json
+candidate.json
+current_model.json
+current_model.txt
+metadata.json
+train_stats.json
+pod/churn-api-7c6ffd7d55-6l7hg
+Secret OK
+pod/churn-api-7c6ffd7d55-slzgp
+Secret OK

@@ -28,15 +28,23 @@ function Invoke-LabKubectl {
     if ($LASTEXITCODE) { throw "kubectl failed: $args" }
 }
 if ($Enonce) {
-    $version = Invoke-LabKubectl version -o json | ConvertFrom-Json
-    if ($version.serverVersion.gitVersion -ne 'v1.28.3') { throw 'Expected Kubernetes v1.28.3 on lab6-128' }
+    $version = Invoke-LabKubectl get --raw=/version | ConvertFrom-Json
+    if ($version.gitVersion -ne 'v1.28.3') { throw 'Expected Kubernetes v1.28.3 on lab6-128' }
     if ($Build -and !(Get-Command minikube -ErrorAction SilentlyContinue)) { throw 'Minikube CLI required for lab6-128' }
 }
 if ($Build) {
     docker build -t churn-api:v6-312 .
     if ($LASTEXITCODE) { throw 'Build failed' }
     if (Get-Command minikube -ErrorAction SilentlyContinue) {
-        minikube -p $context image load churn-api:v6-312 --overwrite=true
+        $archive = Join-Path $env:TEMP ("churn-api-" + [guid]::NewGuid() + ".tar")
+        try {
+            docker save -o $archive churn-api:v6-312
+            if ($LASTEXITCODE) { throw 'Image export failed' }
+            minikube -p $context image load $archive --overwrite=true
+            if ($LASTEXITCODE) { throw 'Minikube image load failed' }
+        } finally {
+            if (Test-Path -LiteralPath $archive) { Remove-Item -LiteralPath $archive }
+        }
     } else {
         python -c "import subprocess as s; p=s.Popen(['docker','save','churn-api:v6-312'],stdout=s.PIPE); s.run('docker exec -i minikube ctr -n k8s.io images import -'.split(),stdin=p.stdout,check=True); exit(p.wait())"
     }

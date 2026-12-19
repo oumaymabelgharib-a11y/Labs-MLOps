@@ -1,0 +1,2 @@
+churn-mlops -> churn-api-service:80 TCP connect_ex=0
+default -> churn-api-service:80 TCP connect_ex=11

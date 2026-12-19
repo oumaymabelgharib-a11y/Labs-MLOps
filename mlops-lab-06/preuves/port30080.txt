@@ -1,0 +1,50 @@
+NAME       STATUS   ROLES           AGE   VERSION
+minikube   Ready    control-plane   30h   v1.37.0
+NAME                        READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/churn-api   2/2     2            2           5h59m
+
+NAME                        TYPE       CLUSTER-IP      EXTERNAL-IP   PORT(S)        AGE
+service/churn-api-service   NodePort   10.102.78.155   <none>        80:30080/TCP   6h8m
+
+NAME                    STATUS     COMPLETIONS   DURATION   AGE
+job.batch/churn-train   Complete   1/1           93s        6h
+
+NAME                                  STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+persistentvolumeclaim/churn-storage   Bound    pvc-a6235232-4a38-4d83-b907-9495f24656dd   5Gi        RWO            standard       <unset>                 6h8m
+
+NAME                                                      POD-SELECTOR    AGE
+networkpolicy.networking.k8s.io/allow-internal-services   app=churn-api   6h8m
+Python 3.12.16
+[OK] Dataset généré : /app/data/raw.csv (rows=1200, seed=42)
+[OK] Fichier prétraité généré : /app/data/processed.csv
+[OK] Candidat entraîné : /app/models/candidate.joblib
+[VALIDATION] threshold=0.31, F1=0.7216
+[TEST] F1=0.7081, baseline F1=0.6957
+[OK] Évaluation enregistrée : /app/reports/metrics.json
+[REGISTER] Modèle accepté et activé dans le registre local : churn_model_67f6b050cc674581be9c62b5799b0c8e.joblib
+churn-api:v1
+startup ok churn_model_67f6b050cc674581be9c62b5799b0c8e.joblib
+health ok churn_model_67f6b050cc674581be9c62b5799b0c8e.joblib
+ready ready churn_model_67f6b050cc674581be9c62b5799b0c8e.joblib
+req-safe prediction=0 probability=0.158025
+req-1 prediction=0 probability=0.223404
+req-3 prediction=1 probability=0.403279
+=== Drift check sur 6 requêtes récentes ===
+- tenure_months: mean_prod=48.000 | mean_train=30.299 | z=1.049
+- num_complaints: mean_prod=1.333 | mean_train=1.139 | z=0.174
+- avg_session_minutes: mean_prod=60.000 | mean_train=34.316 | z=2.134
+Résultat : aucun drift détecté.
+pod/churn-api-7f5d5c66f7-4n2r8
+3.12.16 /opt/venv_mlops
+sklearn pandas numpy joblib ('1.7.2', '2.2.3', '2.1.3', '1.4.2')
+churn_model_v1
+info
+churn_model_67f6b050cc674581be9c62b5799b0c8e.joblib
+6 logs/predictions.log
+pod/churn-api-7f5d5c66f7-d8s4m
+3.12.16 /opt/venv_mlops
+sklearn pandas numpy joblib ('1.7.2', '2.2.3', '2.1.3', '1.4.2')
+churn_model_v1
+info
+churn_model_67f6b050cc674581be9c62b5799b0c8e.joblib
+6 logs/predictions.log

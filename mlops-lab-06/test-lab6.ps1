@@ -1,8 +1,9 @@
-param([string]$BaseUrl, [switch]$Enonce)
+param([string]$BaseUrl, [switch]$Enonce, [switch]$Existing)
 $context = if ($Enonce) { 'lab6-128' } else { 'minikube' }
-$ns = if ($Enonce) { 'churn-mlops' } else { 'churn-mlops-lab6' }
+if ($Existing -and $Enonce) { throw "Choose one profile" }
+$ns = if ($Enonce -or $Existing) { 'churn-mlops' } else { 'churn-mlops-lab6' }
 if (!$BaseUrl) {
-    $BaseUrl = if ($Enonce) { 'http://127.0.0.1:30080' } else { 'http://127.0.0.1:30081' }
+    $BaseUrl = if ($Enonce -or $Existing) { 'http://127.0.0.1:30080' } else { 'http://127.0.0.1:30081' }
 }
 $ErrorActionPreference = "Stop"
 foreach ($path in "startup", "health", "ready") {

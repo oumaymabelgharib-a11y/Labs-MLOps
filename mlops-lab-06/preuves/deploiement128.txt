@@ -1,0 +1,41 @@
+namespace/churn-mlops created
+secret/churn-secret created
+configmap/churn-config created
+persistentvolumeclaim/churn-storage created
+networkpolicy.networking.k8s.io/allow-internal-services created
+service/churn-api-service created
+job.batch/churn-train created
+job.batch/churn-train condition met
+Python 3.12.16
+[OK] Dataset généré : /app/data/raw.csv (rows=1200, seed=42)
+[INFO] Préparation des données en cours
+[OK] Fichier prétraité généré : /app/data/processed.csv
+[OK] Candidat entraîné : /app/models/candidate.joblib
+[VALIDATION] threshold=0.31, F1=0.7216
+[TEST] F1=0.7081, baseline F1=0.6957
+[OK] Évaluation enregistrée : /app/reports/metrics.json
+[REGISTER] Modèle accepté et activé dans le registre local : churn_model_7a21615a44e44a7db8be2fe25578e7bb.joblib
+deployment.apps/churn-api created
+deployment.apps/churn-api restarted
+Waiting for deployment "churn-api" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "churn-api" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "churn-api" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "churn-api" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "churn-api" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "churn-api" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "churn-api" rollout to finish: 1 old replicas are pending termination...
+deployment "churn-api" successfully rolled out
+NAME                             READY   STATUS        RESTARTS   AGE
+pod/churn-api-59bcdbcb58-lzw4v   1/1     Terminating   0          32s
+pod/churn-api-7c6ffd7d55-6l7hg   1/1     Running       0          11s
+pod/churn-api-7c6ffd7d55-slzgp   1/1     Running       0          32s
+pod/churn-train-c8hbf            0/1     Completed     0          59s
+
+NAME                        TYPE       CLUSTER-IP       EXTERNAL-IP   PORT(S)        AGE
+service/churn-api-service   NodePort   10.106.126.160   <none>        80:30080/TCP   60s
+
+NAME                                  STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   AGE
+persistentvolumeclaim/churn-storage   Bound    pvc-922ea117-8cb2-49f0-bd0f-d8f6abc0f2d0   5Gi        RWO            standard       62s
+
+NAME                                                      POD-SELECTOR    AGE
+networkpolicy.networking.k8s.io/allow-internal-services   app=churn-api   61s
