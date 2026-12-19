@@ -1,0 +1,5 @@
+Attaching to churn-api-compose
+churn-api-compose  | INFO:     172.24.0.1:35234 - "GET /health HTTP/1.1" 200 OK
+churn-api-compose  | INFO:     172.24.0.1:35234 - "POST /predict HTTP/1.1" 200 OK
+churn-api-compose  | INFO:     172.24.0.1:35234 - "POST /predict HTTP/1.1" 200 OK
+churn-api-compose exited with code 0

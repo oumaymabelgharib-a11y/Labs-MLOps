@@ -1,0 +1,122 @@
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 578B 0.1s done
+#1 DONE 0.3s
+
+#2 [internal] load metadata for docker.io/library/python:3.10-slim
+#2 DONE 1.9s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 190B done
+#3 DONE 0.2s
+
+#4 [internal] load build context
+#4 DONE 0.0s
+
+#5 [base 1/4] FROM
+docker.io/library/python:3.10-slim@sha256:6ff506466f8b1e981719b468cc0023b8ef000b983cdec0eafe119d01f379e31d
+#5 resolve docker.io/library/python:3.10-slim@sha256:6ff506466f8b1e981719b468cc0023b8ef000b983cdec0eafe119d01f379e31d
+#5 resolve docker.io/library/python:3.10-slim@sha256:6ff506466f8b1e981719b468cc0023b8ef000b983cdec0eafe119d01f379e31d
+0.4s done
+#5 DONE 0.4s
+
+#4 [internal] load build context
+#4 transferring context: 37B done
+#4 DONE 0.0s
+
+#6 [base 2/4] WORKDIR /app
+#6 CACHED
+
+#7 [base 3/4] COPY requirements.txt .
+#7 CACHED
+
+#8 [base 4/4] RUN pip install --no-cache-dir -r requirements.txt
+#8 CACHED
+
+#9 exporting to image
+#9 exporting layers done
+#9 exporting manifest sha256:363c1650b9edffa9da3a4ec9286574e0e729cf6a59a7ff631eb106435a2d0f59 0.1s done
+#9 exporting config sha256:64226aaa53c329c96fde011529ebedf0c7081ccb41d0182ab022d3fc84eee0e7
+#9 exporting config sha256:64226aaa53c329c96fde011529ebedf0c7081ccb41d0182ab022d3fc84eee0e7 done
+#9 exporting attestation manifest sha256:52d05e1be6a83d89f47b2f003a6dad8e62a13463fc9bb7df1d57108949f59f10
+#9 exporting attestation manifest sha256:52d05e1be6a83d89f47b2f003a6dad8e62a13463fc9bb7df1d57108949f59f10 0.6s done
+#9 exporting manifest list sha256:7d27f313db9a4845e6b87902650ea023d6db3385f6f045ac16e24ff454dc888d
+#9 exporting manifest list sha256:7d27f313db9a4845e6b87902650ea023d6db3385f6f045ac16e24ff454dc888d 1.3s done
+#9 naming to docker.io/library/churn-base:lab5
+#9 naming to docker.io/library/churn-base:lab5 done
+#9 unpacking to docker.io/library/churn-base:lab5 0.0s done
+#9 DONE 2.5s
+[OK] Dataset généré : /app/data/raw.csv (rows=1200, seed=42)
+[INFO] Préparation des données en cours
+[OK] Fichier prétraité généré : /app/data/processed.csv
+[OK] Candidat entraîné : /app/models/candidate.joblib
+[VALIDATION] threshold=0.31, F1=0.7216
+[TEST] F1=0.7081, baseline F1=0.6957
+[OK] Évaluation enregistrée : /app/reports/metrics.json
+[REGISTER] Modèle accepté et activé dans le registre local : churn_model_418600b2a50445ca8b059cd1d08eaa8e.joblib
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 578B 0.1s done
+#1 DONE 0.1s
+
+#2 [internal] load metadata for docker.io/library/python:3.10-slim
+#2 DONE 0.6s
+
+#3 [internal] load .dockerignore
+#3 transferring context:
+#3 transferring context: 190B 0.1s done
+#3 DONE 0.3s
+
+#4 [internal] load build context
+#4 DONE 0.0s
+
+#5 [base 1/4] FROM
+docker.io/library/python:3.10-slim@sha256:6ff506466f8b1e981719b468cc0023b8ef000b983cdec0eafe119d01f379e31d
+#5 resolve docker.io/library/python:3.10-slim@sha256:6ff506466f8b1e981719b468cc0023b8ef000b983cdec0eafe119d01f379e31d
+#5 resolve docker.io/library/python:3.10-slim@sha256:6ff506466f8b1e981719b468cc0023b8ef000b983cdec0eafe119d01f379e31d
+0.5s done
+#5 DONE 0.6s
+
+#4 [internal] load build context
+#4 transferring context: 14.72kB 0.4s done
+#4 DONE 0.8s
+
+#6 [base 3/4] COPY requirements.txt .
+#6 CACHED
+
+#7 [base 4/4] RUN pip install --no-cache-dir -r requirements.txt
+#7 CACHED
+
+#8 [base 2/4] WORKDIR /app
+#8 CACHED
+
+#9 [api 1/4] COPY src/api.py src/api.py
+#9 CACHED
+
+#10 [api 2/4] COPY registry/current_model.txt registry/metadata.json registry/
+#10 DONE 0.8s
+
+#11 [api 3/4] COPY models/churn_model_*.joblib models/
+#11 DONE 0.7s
+
+#12 [api 4/4] RUN mkdir -p logs && python -c "from src.api import get_current_model_name, load_model;
+load_model(get_current_model_name())"
+#12 DONE 6.9s
+
+#13 exporting to image
+#13 exporting layers
+#13 exporting layers 4.4s done
+#13 exporting manifest sha256:caa40bafb1251e176fbf2fbbb61b8722bcd35319daea2b6df4e946e5ab676843
+#13 exporting manifest sha256:caa40bafb1251e176fbf2fbbb61b8722bcd35319daea2b6df4e946e5ab676843 0.3s done
+#13 exporting config sha256:66cde4f6e2ac421307efb9b7ee17d130fd631117317244b008aee30888faa10f
+#13 exporting config sha256:66cde4f6e2ac421307efb9b7ee17d130fd631117317244b008aee30888faa10f 0.2s done
+#13 exporting attestation manifest sha256:6d4caaa24ff295b7938bde71e3c635fcc22e84dad80a594e826c236676d03a76
+#13 exporting attestation manifest sha256:6d4caaa24ff295b7938bde71e3c635fcc22e84dad80a594e826c236676d03a76 0.5s done
+#13 exporting manifest list sha256:e57e3985007ceaad38fe3753fe817a316c224bd048cf26380106e7ae08f1aced
+#13 exporting manifest list sha256:e57e3985007ceaad38fe3753fe817a316c224bd048cf26380106e7ae08f1aced 0.2s done
+#13 naming to docker.io/library/churn-api:latest
+#13 naming to docker.io/library/churn-api:latest 0.1s done
+#13 unpacking to docker.io/library/churn-api:latest
+#13 unpacking to docker.io/library/churn-api:latest 1.1s done
+#13 DONE 7.6s
+sha256:e57e3985007ceaad38fe3753fe817a316c224bd048cf26380106e7ae08f1aced

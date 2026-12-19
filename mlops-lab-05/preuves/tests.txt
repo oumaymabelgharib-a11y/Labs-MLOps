@@ -1,0 +1,25 @@
+c266c1896932570ccca3df45dd579e961464b60c21f741dde1eded6b9a28ec43
+
+status current_model
+------ -------------
+ok     churn_model_418600b2a50445ca8b059cd1d08eaa8e.joblib
+{"request_id":"7c9b11e1df934eb382c628658b89f0ba","model_version":"churn_model_418600b2a50445ca8b059cd1d08eaa8e.joblib","prediction":1,"probability":0.658047,"latency_ms":3.302,"features":{"tenure_months":12,"num_complaints":0,"avg_session_minutes":23.5,"plan_type":"basic","region":"EU"},"ts":1797696258}
+{"request_id":"d0b73e7aef78434aad633a0db662df03","model_version":"churn_model_418600b2a50445ca8b059cd1d08eaa8e.joblib","prediction":1,"probability":0.942128,"latency_ms":2.526,"features":{"tenure_months":12,"num_complaints":5,"avg_session_minutes":23.5,"plan_type":"basic","region":"EU"},"ts":1797696258}
+{"request_id": "7c9b11e1df934eb382c628658b89f0ba", "model_version": "churn_model_418600b2a50445ca8b059cd1d08eaa8e.joblib", "prediction": 1, "probability": 0.658047, "latency_ms": 3.302, "features": {"tenure_months": 12, "num_complaints": 0, "avg_session_minutes": 23.5, "plan_type": "basic", "region": "EU"}, "ts": 1797696258}
+{"request_id": "d0b73e7aef78434aad633a0db662df03", "model_version": "churn_model_418600b2a50445ca8b059cd1d08eaa8e.joblib", "prediction": 1, "probability": 0.942128, "latency_ms": 2.526, "features": {"tenure_months": 12, "num_complaints": 5, "avg_session_minutes": 23.5, "plan_type": "basic", "region": "EU"}, "ts": 1797696258}
+churn-api-demo
+churn-api-demo
+NAME                IMAGE              COMMAND                  SERVICE     CREATED         STATUS                   PORTS
+churn-api-compose   churn-api:latest   "uvicorn src.api:app…"   churn-api   7 seconds ago   Up 6 seconds (healthy)   127.0.0.1:8002->8000/tcp
+ok     churn_model_418600b2a50445ca8b059cd1d08eaa8e.joblib
+{"request_id":"7db30e368bbc47c5b0f1f94ab7d14ee9","model_version":"churn_model_418600b2a50445ca8b059cd1d08eaa8e.joblib","prediction":1,"probability":0.658047,"latency_ms":2.935,"features":{"tenure_months":12,"num_complaints":0,"avg_session_minutes":23.5,"plan_type":"basic","region":"EU"},"ts":1797696266}
+{"request_id":"ef5fb1a87329417b9e8c53ba057b695b","model_version":"churn_model_418600b2a50445ca8b059cd1d08eaa8e.joblib","prediction":1,"probability":0.942128,"latency_ms":2.321,"features":{"tenure_months":12,"num_complaints":5,"avg_session_minutes":23.5,"plan_type":"basic","region":"EU"},"ts":1797696266}
+churn-api-compose  | INFO:     Started server process [1]
+churn-api-compose  | INFO:     Waiting for application startup.
+churn-api-compose  | INFO:     Application startup complete.
+churn-api-compose  | INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+churn-api-compose  | INFO:     127.0.0.1:49874 - "GET /health HTTP/1.1" 200 OK
+churn-api-compose  | INFO:     172.24.0.1:53778 - "GET /health HTTP/1.1" 200 OK
+churn-api-compose  | INFO:     172.24.0.1:53778 - "POST /predict HTTP/1.1" 200 OK
+churn-api-compose  | INFO:     172.24.0.1:53778 - "POST /predict HTTP/1.1" 200 OK
+Predictions conservees apres compose down = 2

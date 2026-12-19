@@ -1,0 +1,7 @@
+Docker version 29.1.2, build 890dcca
+0d9b17a273517e8f6ebd2d20cfa7da9b3dedfd6bf27093f8461172b4c3bca825
+HTTP 200 - Welcome to nginx = True
+lab5-nginx-test Up 2 seconds 127.0.0.1:18080->80/tcp
+5d9f18986070ea07cc9907a46f58bdf957c0090ee2c406d985fa5d60da5daf6a
+HTTP 200 - Welcome to nginx = True
+lab5-nginx-test Up 2 seconds 127.0.0.1:18080->80/tcp
