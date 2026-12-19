@@ -1,0 +1,9 @@
+*
+!requirements.txt
+!src/
+!src/api.py
+!registry/
+!registry/metadata.json
+!registry/current_model.txt
+!models/
+!models/churn_model_*.joblib
