@@ -1,0 +1,18 @@
+services:
+  churn-api:
+    build: .
+    image: churn-api:v6
+    container_name: churn-api-compose-lab6
+    ports:
+      - "127.0.0.1:${CHURN_PORT:-8002}:8000"
+    environment:
+      LOG_LEVEL: info
+    volumes:
+      - ./logs:/app/logs
+      - ./models:/app/models:ro
+      - ./registry:/app/registry:ro
+    healthcheck:
+      test: ["CMD", "python", "-c", "import json, urllib.request as u; assert json.load(u.urlopen('http://localhost:8000/health'))['status'] == 'ok'"]
+      interval: 5s
+      timeout: 4s
+      retries: 10
