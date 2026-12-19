@@ -4,7 +4,28 @@ Le pipeline du lab 5 tourne dans un Job. Il génère les données, les prépare,
 entraîne un modèle et le compare à la référence. Le registre ne change de modèle
 que si le score F1 atteint le minimum de training_gate.txt et dépasse la référence.
 
-## Déploiement dans PowerShell
+## Profil de l’énoncé
+
+Les manifestes k8s utilisent churn-mlops et le NodePort 30080. Pour éviter
+de modifier un service existant, utiliser un profil dédié. La commande
+minikube et de la place pour un second cluster sont nécessaires.
+
+```powershell
+minikube start -p lab6-128 --driver=docker --kubernetes-version=v1.28.3 --cni=calico --keep-context
+.\deploy-lab6.ps1 -Enonce -Build
+kubectl --context lab6-128 -n churn-mlops port-forward --address 127.0.0.1 svc/churn-api-service 30080:80
+```
+
+Dans un second terminal, lancer `.\test-lab6.ps1 -Enonce`. Si le port local
+est pris, utiliser 31080:80 et ajouter `-BaseUrl http://127.0.0.1:31080` au test.
+Le NodePort reste 30080. Le script génère le Secret en mémoire.
+
+Pour afficher les ressources, utiliser `.\deploy-lab6.ps1 -Enonce -Render`.
+Sans -Enonce, le script adapte le namespace, le nom du Job et le port au
+cluster partagé. Les preuves concernent ce dernier. Les manifestes du
+profil 1.28.3 ont seulement été vérifiés par simulation côté client.
+
+## Déploiement sur le cluster partagé
 
 Utiliser Docker Desktop en mode Linux et le profil Minikube nommé minikube.
 Depuis le dossier mlops-lab-06, vérifier que le nœud est prêt. Pour un nouveau
@@ -71,9 +92,7 @@ Consulter les [sorties du déploiement](preuves/deploiement.txt) et les
 [résultats par réplique](preuves/tests.txt). Le Job historique churn-train reste
 visible. Seul churn-train-312 correspond à la version Python 3.12 du lab.
 
-Le poste Windows ne dispose pas de Python 3.12 natif. Le Dockerfile crée
-l’environnement virtuel dans l’image. Pour reproduire aussi la préparation
-Windows sur un poste équipé de Python 3.12, utiliser les commandes suivantes.
+Python 3.12.16 est installé localement via uv dans le projet Windows. Les dépendances de venv_mlops ont été vérifiées avec pip check. Sur une autre machine disposant du lanceur py avec Python 3.12, utiliser les commandes suivantes.
 
 ```powershell
 py -3.12 -m venv venv_mlops

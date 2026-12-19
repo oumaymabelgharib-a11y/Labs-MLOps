@@ -2,7 +2,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: churn-api
-  namespace: churn-mlops-lab6
+  namespace: churn-mlops
 spec:
   replicas: 2
   selector:

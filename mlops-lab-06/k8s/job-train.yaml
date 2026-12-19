@@ -1,8 +1,8 @@
 apiVersion: batch/v1
 kind: Job
 metadata:
-  namespace: churn-mlops-lab6
-  name: churn-train-312
+  namespace: churn-mlops
+  name: churn-train
 spec:
   backoffLimit: 1
   template:
